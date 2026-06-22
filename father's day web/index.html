@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>✨ 3D Father's Day Card | Happy Dad's Day</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at 30% 40%, #fff3e0, #f5cba0, #d4956b);
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      overflow-y: auto;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    /* ============ BACKGROUND FLOATING PARTICLES ============ */
+    .bg-particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      font-size: 2rem;
+      animation: floatUp 9s infinite ease-in;
+      opacity: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(110vh) rotate(0deg) scale(0.2);
+        opacity: 0;
+      }
+      15% { opacity: 0.8; }
+      85% { opacity: 0.4; }
+      100% {
+        transform: translateY(-15vh) rotate(380deg) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    /* ============ MAIN CONTAINER ============ */
+    .container {
+      position: relative;
+      perspective: 2000px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+      animation: containerEntry 1.4s cubic-bezier(0.25, 1.2, 0.5, 1) forwards;
+      padding-bottom: 140px;
+      margin-top: 60px;
+    }
+
+    @keyframes containerEntry {
+      0% {
+        transform: scale(0.2) rotateY(50deg) translateY(60px);
+        opacity: 0;
+      }
+      70% {
+        transform: scale(1.03) rotateY(-3deg) translateY(-5px);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1) rotateY(0deg) translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* ============ CARD (ENVELOPE) - 400x700 ============ */
+    .card {
+      position: relative;
+      width: 500px;
+      height: 450px;
+      transform-style: preserve-3d;
+      transition: transform 0.5s ease;
+      cursor: pointer;
+      outline: none;
+      animation: cardFloat 3.5s ease-in-out infinite;
+    }
+
+    @keyframes cardFloat {
+      0%, 100% { transform: translateY(0px) rotateX(2deg); }
+      50% { transform: translateY(-16px) rotateX(-1deg); }
+    }
+
+    .card.open {
+      animation: none;
+      transform: translateY(0) rotateX(0);
+    }
+
+    .card:focus-visible {
+      filter: drop-shadow(0 0 25px #ffb87a);
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+
+    /* ============ ENVELOPE FRONT BODY - FADES OUT ============ */
+    .front {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(160deg, #f5b882, #d4834a);
+      border-radius: 20px;
+      box-shadow: 
+        0 45px 70px rgba(0, 0, 0, 0.45), 
+        inset 0 4px 15px rgba(255, 255, 220, 0.7),
+        inset 0 -6px 15px rgba(0, 0, 0, 0.2);
+      z-index: 4;
+      transform: translateZ(10px);
+      border: 2px solid rgba(255, 240, 210, 0.5);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      opacity: 1;
+    }
+
+    .front::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      clip-path: polygon(0 0, 50% 40%, 100% 0);
+      border-radius: 20px 20px 0 0;
+      background: linear-gradient(180deg, #e8a878 0%, #c57740 95%);
+      box-shadow: inset 0 -8px 16px rgba(0, 0, 0, 0.3);
+      z-index: 5;
+      transition: opacity 0.8s ease;
+    }
+
+    .card.open .front {
+      opacity: 0;
+      transform: translateZ(10px) scale(0.95);
+      pointer-events: none;
+    }
+
+    /* ============ FLAP - FADES OUT ============ */
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 200px solid transparent;
+      border-right: 200px solid transparent;
+      border-top: 280px solid #da8b55;
+      transform-origin: top center;
+      transition: transform 0.8s cubic-bezier(0.22, 0.61, 0.2, 1.25), opacity 0.8s ease;
+      z-index: 6;
+      filter: drop-shadow(0 18px 20px rgba(0, 0, 0, 0.4));
+      transform-style: preserve-3d;
+      opacity: 1;
+    }
+
+    .flap::after {
+      content: "";
+      position: absolute;
+      top: -280px;
+      left: -200px;
+      border-left: 200px solid transparent;
+      border-right: 200px solid transparent;
+      border-top: 280px solid rgba(255, 255, 245, 0.3);
+      transform: translateZ(4px);
+      pointer-events: none;
+    }
+
+    .card.open .flap {
+      transform: rotateX(215deg) translateZ(25px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ============ LETTER - TALL FOR 700px ENVELOPE ============ */
+    .letter {
+      position: absolute;
+      width: 500px;
+      height: 450px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(0.9);
+      padding: 50px 30px 30px 35px;
+      background: #fffef9;
+      background-image: linear-gradient(#f5e6d3 1px, transparent 1px);
+      background-size: 100% 32px;
+      background-position: 0 18px;
+      border-radius: 16px;
+      text-align: left;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), inset 0 0 30px rgba(200, 150, 90, 0.2);
+      transition: transform 1s cubic-bezier(0.25, 1.1, 0.4, 1), 
+                  box-shadow 0.8s ease,
+                  opacity 0.6s ease;
+      z-index: 1;
+      border: 1.5px solid #e0c9a5;
+      border-left: 4px solid #d4956b;
+      color: #3a2a1a;
+      pointer-events: none;
+      font-family: 'Playfair Display', 'Georgia', serif;
+      opacity: 0.7;
+      overflow-y: auto;
+    }
+
+    .card.open .letter {
+      transform: translate(-50%, -50%) scale(1.02) translateZ(80px);
+      z-index: 20;
+      opacity: 1;
+      box-shadow: 
+        0 55px 80px rgba(0, 0, 0, 0.55), 
+        0 0 60px rgba(255, 180, 80, 0.4),
+        inset 0 0 35px rgba(210, 150, 70, 0.35);
+      pointer-events: auto;
+    }
+
+    .letter h1 {
+      color: #c4551a;
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.8rem;
+      margin-bottom: 18px;
+      margin-top: 0;
+      text-shadow: 2px 2px 4px rgba(200, 120, 50, 0.3);
+      letter-spacing: 2px;
+      font-weight: 700;
+      text-align: center;
+      animation: titleGlow 3s ease-in-out infinite;
+      line-height: 1.2;
+    }
+
+    @keyframes titleGlow {
+      0%, 100% { text-shadow: 2px 2px 4px rgba(200, 120, 50, 0.3); }
+      50% { text-shadow: 2px 2px 18px rgba(255, 150, 50, 0.8), 0 0 30px rgba(255, 170, 60, 0.5); }
+    }
+
+    .letter p {
+      color: #4a3828;
+      line-height: 2;
+      font-size: 2.15rem;
+      font-weight: 500;
+      margin-top: 5px;
+      font-family: 'Playfair Display', 'Georgia', serif;
+      letter-spacing: 0.3px;
+    }
+
+    .letter .signature {
+      margin-top: 20px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      text-align: right;
+      color: #a0441a;
+      font-weight: 600;
+    }
+
+    /* Custom scrollbar for letter */
+    .letter::-webkit-scrollbar {
+      width: 6px;
+    }
+    .letter::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .letter::-webkit-scrollbar-thumb {
+      background: #d4956b;
+      border-radius: 10px;
+    }
+
+    /* ============ SPARKLE DECORATIONS ============ */
+    .sparkle-ring {
+      position: absolute;
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    .sparkle-item {
+      position: absolute;
+      font-size: 2.4rem;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      animation: sparkleFloat 2.8s ease-in-out infinite;
+    }
+
+    .card.open .sparkle-item {
+      opacity: 1;
+    }
+
+    .s1 { top: -40px; left: -50px; animation-delay: 0s; }
+    .s2 { top: -55px; right: -45px; animation-delay: 0.3s; }
+    .s3 { bottom: -40px; left: -40px; animation-delay: 0.6s; }
+    .s4 { bottom: -50px; right: -35px; animation-delay: 0.9s; }
+    .s5 { top: 30%; left: -60px; animation-delay: 0.15s; }
+    .s6 { top: 30%; right: -55px; animation-delay: 0.5s; }
+    .s7 { top: 60%; left: -55px; animation-delay: 0.35s; }
+    .s8 { top: 60%; right: -50px; animation-delay: 0.7s; }
+    .s9 { top: -20px; left: 50%; transform: translateX(-50%); animation-delay: 0.8s; }
+    .s10 { bottom: -20px; left: 50%; transform: translateX(-50%); animation-delay: 1.1s; }
+
+    @keyframes sparkleFloat {
+      0%, 100% { transform: translateY(0) scale(0.7); }
+      50% { transform: translateY(-20px) scale(1.4); }
+    }
+
+    /* ============ HINT TEXT ============ */
+    .hint {
+      position: absolute;
+      width: 100%;
+      text-align: center;
+      bottom: 40px;
+      color: #5a3520;
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: 1.5px;
+      background: rgba(255, 248, 235, 0.92);
+      padding: 12px 28px;
+      border-radius: 50px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      animation: hintBounce 2.4s ease-in-out infinite;
+      z-index: 25;
+      font-family: 'Poppins', sans-serif;
+      transition: opacity 0.6s ease;
+    }
+
+    .card.open ~ .hint {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes hintBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* ============ RESPONSIVE DESIGN FOR PHONE ============ */
+    @media (max-width: 650px) {
+      body {
+        padding: 10px;
+      }
+      .container {
+        margin-top: 20px;
+        padding-bottom: 100px;
+      }
+      .card {
+        width: 405px;
+        height: 425px;
+      }
+      .flap {
+        border-left-width: 160px;
+        border-right-width: 160px;
+        border-top-width: 200px;
+      }
+      .flap::after {
+        border-left-width: 160px;
+        border-right-width: 160px;
+        border-top-width: 200px;
+        top: -200px;
+        left: -160px;
+      }
+      .letter {
+        width: 400px;
+        height: 420px;
+        padding: 35px 18px 20px 20px;
+        background-size: 100% 26px;
+        background-position: 0 12px;
+        border-left: 3px solid #d4956b;
+      }
+      .letter h1 {
+        font-size: 2rem;
+        margin-bottom: 12px;
+      }
+      .letter p {
+        font-size: 1.85rem;
+        line-height: 1.7;
+      }
+      .letter .signature {
+        margin-top: 300px;
+        font-size: 1.4rem;
+        margin-top: 15px;
+      }
+      .card.open .letter {
+        transform: translate(-50%, -50%) scale(1.02) translateZ(60px);
+      }
+      .sparkle-item {
+        font-size: 1.4rem;
+      }
+      .s1 { top: -25px; left: -28px; }
+      .s2 { top: -32px; right: -24px; }
+      .s3 { bottom: -25px; left: -24px; }
+      .s4 { bottom: -32px; right: -22px; }
+      .hint {
+        font-size: 1rem;
+        padding: 8px 18px;
+        bottom: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== BACKGROUND PARTICLES CONTAINER ===== -->
+  <div class="bg-particles" id="bgParticles"></div>
+
+  <!-- ===== MAIN 3D CARD CONTAINER ===== -->
+  <div class="container">
+    <div class="card" id="card" tabindex="0" role="button" aria-label="Click to open Father's Day envelope">
+      <div class="envelope">
+        <!-- Sparkle ring -->
+        <div class="sparkle-ring">
+          <span class="sparkle-item s1">✨</span>
+          <span class="sparkle-item s2">💫</span>
+          <span class="sparkle-item s3">🌟</span>
+          <span class="sparkle-item s4">💖</span>
+          <span class="sparkle-item s5">🎈</span>
+          <span class="sparkle-item s6">💝</span>
+          <span class="sparkle-item s7">💛</span>
+          <span class="sparkle-item s8">🧡</span>
+          <span class="sparkle-item s9">🌸</span>
+          <span class="sparkle-item s10">🕊️</span>
+        </div>
+
+        <!-- The triangular flap -->
+        <div class="flap"></div>
+
+        <!-- The letter - 600px tall for plenty of room -->
+        <div class="letter">
+          <h1> Papa ❤️</h1>
+          <p>
+            Happy Father's Day papa
+          <div class="signature">— Krish and Anurag ✨</div>
+        </div>
+
+        <!-- Front body of envelope -->
+        <div class="front"></div>
+      </div>
+    </div>
+
+    <!-- Hint text -->
+    <div class="hint">💌 Click the envelope ✉️</div>
+  </div>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    (function() {
+      // --- BACKGROUND PARTICLES ---
+      const bgParticles = document.getElementById('bgParticles');
+      const emojis = ['❤️', '🧡', '💛', '💫', '✨', '🌟', '🎈', '💝', '🌸', '🕊️', '💖', '🌼'];
+
+      function createParticle() {
+        const particle = document.createElement('span');
+        particle.className = 'particle';
+        particle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDuration = (Math.random() * 7 + 7) + 's';
+        particle.style.animationDelay = Math.random() * 5 + 's';
+        particle.style.fontSize = (Math.random() * 2 + 1.2) + 'rem';
+        bgParticles.appendChild(particle);
+
+        setTimeout(() => {
+          if (particle.parentNode) particle.remove();
+        }, 14000);
+      }
+
+      setInterval(createParticle, 700);
+      for (let i = 0; i < 18; i++) {
+        setTimeout(createParticle, i * 180);
+      }
+
+      // --- CARD INTERACTION ---
+      const card = document.getElementById('card');
+      if (!card) return;
+
+      card.addEventListener('click', function() {
+        card.classList.toggle('open');
+        if (card.classList.contains('open')) {
+          for (let i = 0; i < 15; i++) {
+            setTimeout(createParticle, i * 50);
+          }
+        }
+        if (window.navigator?.vibrate) window.navigator.vibrate(25);
+      });
+
+      card.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          card.classList.toggle('open');
+          if (card.classList.contains('open')) {
+            for (let i = 0; i < 15; i++) {
+              setTimeout(createParticle, i * 50);
+            }
+          }
+          if (window.navigator?.vibrate) window.navigator.vibrate(25);
+        }
+      });
+
+      console.log('💌 Big 400x700 envelope ready! Plenty of room for your message bro!');
+    })();
+  </script>
+</body>
+</html>
